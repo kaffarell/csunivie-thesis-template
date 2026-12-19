@@ -168,7 +168,8 @@
   show figure.caption: set text(size: 10pt)
   show raw: set text(font: "DejaVu Sans Mono", size: 9pt)
   show raw.where(block: true): r => block(
-    width: 100%, fill: rgb("f2f2eb"), inset: 10pt, radius: 2pt, r,
+    width: 100%, fill: rgb("f2f2eb"), radius: 2pt,
+    inset: (y: 10pt), outset: (x: 10pt), r,
   )
   show outline.entry: set par(first-line-indent: 0pt)
 
@@ -229,7 +230,7 @@
 }
 
 #let code-listing(caption: none, body) = figure(
-  body, kind: "listing", supplement: context labels(text.lang).listing, caption: caption,
+  align(left, body), kind: "listing", supplement: context labels(text.lang).listing, caption: caption,
 )
 
 #let algorithm(caption: none, body) = figure(
